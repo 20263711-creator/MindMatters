@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mind Matters - Mindfulness</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav aria-label="Main navigation">
+            <a class="brand" href="finalproject.html">Mind Matters</a>
+            <a href="finalproject.html">Home</a>
+            <a href="about.html">About us</a>
+            <a href="contact.html">Contacts</a>
+            <a href="basics.html">Mental Health Basics</a>
+            <a href="stress.html">Stress Management</a>
+            <a href="mindfulness.html" class="active" aria-current="page">Mindfulness</a>
+            <a href="selfcare.html">Self-Care Tips</a>
+            <a href="help.html">Get help</a>
+        </nav>
+    </header>
+
+    <main class="page">
+        <img class="side" src="b1.png" alt="Illustration of a person sitting cross-legged and meditating">
+        <h1>Mindfulness</h1>
+        <p class="lead">Mindfulness means paying attention to the present moment, kindly and without judging. It takes only a few minutes a day.</p>
+
+        <h2>Try box breathing</h2>
+        <p>Press start and follow the words. Each step lasts 4 seconds. Do it for a few rounds.</p>
+        <div class="breathe">
+            <div id="breathText" aria-live="polite">Ready?</div>
+            <button type="button" class="button" id="breathBtn">Start</button>
+        </div>
+
+        <h2>Watch: guided breathing exercise</h2>
+        <div class="video-wrap">
+            <iframe src="https://www.youtube-nocookie.com/embed/dEzbdLn2bJc" title="Guided mindfulness and breathing exercise video" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <p class="caption">Can't see the video? <a href="https://youtu.be/dEzbdLn2bJc">Watch it on YouTube</a>. Turn on captions with the CC button in the player.</p>
+
+        <h2>Simple practices</h2>
+        <div class="cards">
+            <div class="card"><h3>Mindful breathing</h3><p>Sit comfortably and focus on your breath. When your mind wanders, gently bring it back.</p></div>
+            <div class="card"><h3>Body scan</h3><p>Move your attention slowly from your head to your toes, noticing any tension and letting it soften.</p></div>
+            <div class="card"><h3>Mindful walking</h3><p>Walk slowly and notice your steps, the air, and the sounds around you.</p></div>
+            <div class="card"><h3>Gratitude check</h3><p>Before sleeping, think of three small good things from your day.</p></div>
+        </div>
+        <a href="selfcare.html" class="button">Next: Self-Care Tips</a>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Mind Matters. This site shares general information and is not a substitute for professional care. In an emergency, call 911.</p>
+    </footer>
+    <script>
+        const steps = ["Breathe in", "Hold", "Breathe out", "Hold"];
+        const text = document.getElementById("breathText");
+        const btn = document.getElementById("breathBtn");
+        let timer = null, i = 0;
+        function tick() { text.textContent = steps[i % 4]; i++; }
+        btn.addEventListener("click", function () {
+            if (timer) {
+                clearInterval(timer); timer = null;
+                text.textContent = "Ready?"; btn.textContent = "Start";
+            } else {
+                i = 0; tick(); timer = setInterval(tick, 4000); btn.textContent = "Stop";
+            }
+        });
+    </script>
+</body>
+</html>
